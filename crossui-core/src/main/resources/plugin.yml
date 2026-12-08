@@ -1,17 +1,17 @@
 name: CrossUI
-main: io.github.natan307.crossui.core.CrossUIPlugin
+main: io.github.natzxdev.crossui.core.CrossUIPlugin
 version: '${version}'
 api-version: '1.21'
-description: 'Cross-platform UI middleware: Bedrock Forms, Java Native Dialogs and chest GUIs. Wiki - https://github.com/natan307/CrossUI/wiki'
-website: 'https://github.com/natan307/CrossUI/wiki'
+description: 'Cross-platform UI middleware: Bedrock Forms, Java Native Dialogs and chest GUIs. Wiki - https://github.com/Natzxdev/CrossUI/wiki'
+website: 'https://github.com/Natzxdev/CrossUI/wiki'
 folia-supported: true
-authors: [natan307]
+authors: [Natzxdev]
 
 softdepend: [floodgate, Geyser-Spigot, ViaVersion]
 
 commands:
   crossui:
-    description: CrossUI main command. Wiki - https://github.com/natan307/CrossUI/wiki
+    description: CrossUI main command. Wiki - https://github.com/Natzxdev/CrossUI/wiki
     usage: /<command> <reload|testgui>
     aliases: [cui]
     permission: crossui.admin

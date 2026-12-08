@@ -13,18 +13,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/natan307/CrossUI/wiki"><img src="https://img.shields.io/badge/Wiki-Read%20the%20docs-5865F2?style=for-the-badge&logo=gitbook&logoColor=white" alt="Wiki"></a>
-  <a href="https://ko-fi.com/natanezra"><img src="https://img.shields.io/badge/Support%20me%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support me on Ko-fi"></a>
+  <a href="https://github.com/Natzxdev/CrossUI/wiki"><img src="https://img.shields.io/badge/Wiki-Read%20the%20docs-5865F2?style=for-the-badge&logo=gitbook&logoColor=white" alt="Wiki"></a>
+  <a href="https://sociabuzz.com/natzxdev/give"><img src="https://img.shields.io/badge/Support%20me%20on-Sociabuzz-FF5E5B?style=for-the-badge" alt="Support me on Sociabuzz"></a>
 </p>
 
 **One UI call. Every client.**
 
 CrossUI is a UI translation middleware and cross-platform API for Minecraft servers. It unifies the three UI systems that exist on modern servers (Bedrock Forms, Java native Dialogs and classic chest GUIs) so that admins get a better experience for Bedrock players with zero configuration, and plugin developers write their UI code once.
 
-- Wiki: <https://github.com/natan307/CrossUI/wiki>
-- Source: <https://github.com/natan307/CrossUI>
+- Wiki: <https://github.com/Natzxdev/CrossUI/wiki>
+- Source: <https://github.com/Natzxdev/CrossUI>
 - License: API [MIT](crossui-api/LICENSE), Core [GPL-3.0](LICENSE)
-- Support the project: <https://ko-fi.com/natanezra>
+- Support the project: <https://sociabuzz.com/natzxdev/give>
 
 CrossUI is split into two parts: a lightweight, MIT licensed API for plugin developers, and the GPL-3.0 plugin itself.
 
@@ -62,7 +62,7 @@ CrossUI works in two modes at the same time.
 
 Drop `CrossUI.jar` into `plugins/` and it works with zero configuration. No other plugin is needed: PacketEvents is bundled inside the jar. CrossUI sits on the network layer between your server and the client.
 
-- **Chest GUI to Bedrock Form.** Inventory menus opened by other plugins (shops, warps, auction houses, crates, ...) are held back for Bedrock players and shown as native Bedrock Forms instead. Pressing a button sends a real click back to the plugin that owns the menu.
+- **Chest GUI to Bedrock Form (optional, off by default).** When you turn on `bedrock.convert-chest-guis`, inventory menus opened by other plugins (shops, warps, auction houses, ...) are held back for Bedrock players and shown as native Bedrock Forms instead. Pressing a button sends a real click back to the plugin that owns the menu.
 - **Readable item names.** Items whose name is a translation key (for example `block.minecraft.grass_block`) are shown as "Grass Block" instead of the raw key.
 - **Item pictures.** Every button of a converted menu shows a picture of its item: blocks, shaped blocks (slabs, stairs, fences...), tools, food and more, about 1,470 items. Player heads show their own skin. See [Item pictures](#item-pictures).
 - **Smart filtering.** Empty slots and decorative frame items (glass panes, iron bars, items with a blank name) are removed so only real buttons remain.
@@ -89,10 +89,10 @@ The same code produces a Java native Dialog, a Bedrock CustomForm, a chat prompt
 
 ## Example
 
-A classic chest GUI from another plugin is turned into a native Bedrock Form automatically. Decorative slots are removed, every named item becomes a button, and the first lore line is shown as the button subtext.
+With `bedrock.convert-chest-guis: true`, a classic chest GUI from another plugin is turned into a native Bedrock Form automatically. This is off by default, because menus with ranks, gacha, crates or fast changing items can look wrong as a form. Use `title-blacklist` for problem menus. Decorative slots are removed, every named item becomes a button, and the first lore line is shown as the button subtext.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/natan307/CrossUI/refs/heads/main/ChestToForm%20Example.png" alt="A chest GUI converted into a Bedrock Form by CrossUI" width="800">
+  <img src="https://raw.githubusercontent.com/Natzxdev/CrossUI/refs/heads/main/Chest%20To%20Form%20Example.png" alt="A chest GUI converted into a Bedrock Form by CrossUI" width="800">
 </p>
 
 ---
@@ -109,7 +109,7 @@ Bedrock forms can only show flat pictures from a path or a URL, and cannot rende
 Things to know:
 
 - The pictures are downloaded by the player's client, so they appear a moment after the menu opens, and need internet access. Set `bedrock.icon-pack-url: ""` to use the plain textures of the Bedrock client instead (instant, but flat and without the margin).
-- Server owners can host the folder themselves and point `bedrock.icon-pack-url` to it. A CDN such as `https://cdn.jsdelivr.net/gh/natan307/CrossUI@main/icons/` works too.
+- Server owners can host the folder themselves and point `bedrock.icon-pack-url` to it. A CDN such as `https://cdn.jsdelivr.net/gh/Natzxdev/CrossUI@main/icons/` works too.
 - Single items can be changed with `bedrock.icon-overrides`, and the whole mapping can be replaced with `bedrock.icon-url-template`.
 - The pack is generated by the scripts in `tools/` from the official [bedrock-samples](https://github.com/Mojang/bedrock-samples) textures.
 
@@ -205,7 +205,7 @@ File: `plugins/CrossUI/config.yml`. Run `/crossui reload` after editing.
 | Key | Default | Description |
 | --- | --- | --- |
 | `debug` | `false` | Print extra information about intercepted menus |
-| `bedrock.convert-chest-guis` | `true` | Convert chest GUIs of other plugins into Bedrock forms |
+| `bedrock.convert-chest-guis` | `false` | Convert chest GUIs of any plugin into Bedrock forms. Off by default. Plugins that use the CrossUI API always show forms |
 | `bedrock.title-blacklist` | `Roulette`, `Spinning`, `Crate Opening` | Menus with a matching title are never converted. Plain entries are a case-insensitive "contains" match. Prefix with `regex:` for a regular expression |
 | `bedrock.whitelist-mode` | `false` | Convert only menus that match `title-whitelist` |
 | `bedrock.title-whitelist` | `[]` | Titles to convert when whitelist mode is on |
@@ -243,7 +243,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.github.natan307:CrossUI:2.0.0")
+    compileOnly("com.github.Natzxdev:CrossUI:2.1.0")
 }
 ```
 
@@ -255,7 +255,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("maven.modrinth:crossui:2.0.0")
+    compileOnly("maven.modrinth:crossui:2.1.0")
 }
 ```
 
@@ -417,12 +417,12 @@ To opt out, set `enabled: false` in `plugins/bStats/config.yml`. This disables b
 Requirements: JDK 21 and Git. The Gradle wrapper downloads everything else.
 
 ```bash
-git clone https://github.com/natan307/CrossUI.git
+git clone https://github.com/Natzxdev/CrossUI.git
 cd CrossUI
 ./gradlew build
 ```
 
-The plugin jar is written to `crossui-core/build/libs/CrossUI-<version>.jar`. The API module, PacketEvents, Adventure and bStats are bundled and relocated under `io.github.natan307.crossui.libs`.
+The plugin jar is written to `crossui-core/build/libs/CrossUI-<version>.jar`. The API module, PacketEvents, Adventure and bStats are bundled and relocated under `io.github.natzxdev.crossui.libs`.
 
 Publish only the API to your local Maven repository:
 
@@ -446,7 +446,7 @@ CrossUI/
 │
 ├── crossui-api/                       # Lightweight public API (MIT, published to Maven/JitPack)
 │   ├── LICENSE                        # MIT
-│   └── io.github.natan307.crossui.api
+│   └── io.github.natzxdev.crossui.api
 │       ├── CrossUI                    # Static facade
 │       ├── CrossUIProvider            # Service contract (ServicesManager)
 │       ├── platform/ClientPlatform    # BEDROCK, JAVA_DIALOG, JAVA_LEGACY
@@ -454,7 +454,7 @@ CrossUI/
 │       └── model/UIButton
 │
 └── crossui-core/                      # The plugin (CrossUI.jar)
-    └── io.github.natan307.crossui.core
+    └── io.github.natzxdev.crossui.core
         ├── CrossUIPlugin              # Main class
         ├── CrossUIProviderImpl        # API implementation
         ├── config/BridgeConfig
@@ -474,9 +474,9 @@ CrossUI/
 
 | Problem | Solution |
 | --- | --- |
-| Bedrock players still see chest menus | Check the startup log for `Bedrock bridge: none`. Install Floodgate or Geyser-Spigot. Make sure `bedrock.convert-chest-guis` is `true` and the menu title is not blacklisted |
+| Bedrock players still see chest menus | Check the startup log for `Bedrock bridge: none`. Install Floodgate or Geyser-Spigot. Chest menus of other plugins are only converted when `bedrock.convert-chest-guis` is `true` (default `false`) and the title is not blacklisted. Menus of plugins that use the CrossUI API are always forms |
 | A converted menu flickers or reopens constantly | Add its title to `bedrock.title-blacklist` |
-| Buttons have no picture, or the pictures load slowly | The pictures are loaded from `bedrock.icon-pack-url`. Check that the `icons/` folder is reachable, for example open `https://raw.githubusercontent.com/natan307/CrossUI/main/icons/oak_slab.png` in a browser. Try the jsDelivr address from [Item pictures](#item-pictures), or set `bedrock.icon-pack-url: ""` for instant plain textures. An existing `config.yml` is not updated, so delete it or add the new keys by hand |
+| Buttons have no picture, or the pictures load slowly | The pictures are loaded from `bedrock.icon-pack-url`. Check that the `icons/` folder is reachable, for example open `https://raw.githubusercontent.com/Natzxdev/CrossUI/main/icons/oak_slab.png` in a browser. Try the jsDelivr address from [Item pictures](#item-pictures), or set `bedrock.icon-pack-url: ""` for instant plain textures. An existing `config.yml` is not updated, so delete it or add the new keys by hand |
 | A player head shows no skin | Check `bedrock.head-url-template` and that the address returns a picture of the head. Heads without a skin show the plain head picture |
 | Items are missing from a converted menu | Make sure `bedrock.include-unnamed-items` is `true` (the default). Existing servers keep their old `config.yml`, so set it by hand or delete the file to regenerate it, then run `/crossui reload` |
 | Button text shows a raw key such as `block.minecraft.stone` | Update to 1.1.0 or newer, which turns translation keys into readable names |
@@ -493,13 +493,14 @@ CrossUI/
 - [x] Public API module with Java native Dialog and legacy chest renderers
 - [x] Spigot, Paper, Purpur and Folia support
 - [x] Item pictures for every button, including player head skins (2.0.0)
+- [x] Item display in menus: a real item in Java dialogs (2.1.0)
 - [ ] Automatic Fake-Anvil interception that turns anvil-based input of old plugins into native Java dialogs
 
 ---
 
 ## Contributing
 
-Issues and pull requests are welcome at <https://github.com/natan307/CrossUI>.
+Issues and pull requests are welcome at <https://github.com/Natzxdev/CrossUI>.
 
 - Keep `crossui-api` free of PacketEvents, Geyser and Floodgate types.
 - Do not remove or change existing API methods (see the versioning rules above).
@@ -512,7 +513,7 @@ Issues and pull requests are welcome at <https://github.com/natan307/CrossUI>.
 CrossUI is free and open source. If it saves you time or makes your Bedrock players happier, you can support its development:
 
 <p>
-  <a href="https://ko-fi.com/natanezra"><img src="https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
+  <a href="https://sociabuzz.com/natzxdev/give"><img src="https://img.shields.io/badge/Support%20on-Sociabuzz-FF5E5B?style=for-the-badge" alt="Support on Sociabuzz"></a>
 </p>
 
 Starring the repository, reporting bugs and sharing the plugin with other server owners helps just as much.
@@ -530,4 +531,4 @@ CrossUI is split into two modules with different licenses:
 
 The API stays MIT so that any plugin, open source or not, can depend on it freely. `CrossUI.jar` bundles [PacketEvents](https://github.com/retrooper/packetevents), which is licensed under the GNU GPL v3, so the plugin jar as a whole is distributed under the GPL-3.0.
 
-Copyright (c) 2026 natan307.
+Copyright (c) 2026 Natzxdev.

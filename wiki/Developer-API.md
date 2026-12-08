@@ -4,10 +4,10 @@
 
 ```kotlin
 repositories { maven("https://jitpack.io") }
-dependencies { compileOnly("com.github.natan307:CrossUI:2.0.0") }
+dependencies { compileOnly("com.github.Natzxdev:CrossUI:2.1.0") }
 ```
 
-Modrinth Maven alternative: `maven("https://api.modrinth.com/maven")` and `compileOnly("maven.modrinth:crossui:2.0.0")`.
+Modrinth Maven alternative: `maven("https://api.modrinth.com/maven")` and `compileOnly("maven.modrinth:crossui:2.1.0")`.
 
 Declare `depend: [CrossUI]` (hard) or `softdepend: [CrossUI]` (optional) in your `plugin.yml`.
 
@@ -57,6 +57,21 @@ CrossUI.menu(player)
     .button("Arena", "PvP", "url:https://example.com/arena.png", p -> p.performCommand("arena"))
     .open();
 ```
+
+
+## Showing an item in a menu
+
+`item(...)` puts an item with a short description above the buttons. Java dialogs (1.21.6+) draw the real item, Bedrock forms show the description as text, and the chest menu shows the item in a slot that does nothing when clicked.
+
+```java
+CrossUI.menu(player)
+    .title("Diamond Sword")
+    .item(Material.DIAMOND_SWORD, "&fDiamond Sword\n&7Buy: &a$250")
+    .button("Buy 1", p -> buy(p))
+    .open();
+```
+
+Use `\n` for extra lines of description. An item with no description shows its material name on Bedrock.
 
 ## ServicesManager
 

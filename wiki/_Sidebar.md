@@ -6,5 +6,5 @@
 - [Developer API](Developer-API)
 - [Troubleshooting](Troubleshooting)
 
-[Source code](https://github.com/natan307/CrossUI)
-[Support on Ko-fi](https://ko-fi.com/natanezra)
+[Source code](https://github.com/Natzxdev/CrossUI)
+[Support on Sociabuzz](https://sociabuzz.com/natzxdev/give)

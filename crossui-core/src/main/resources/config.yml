@@ -1,6 +1,6 @@
 # ==============================================================================
 #  CrossUI configuration
-#  Wiki: https://github.com/natan307/CrossUI/wiki
+#  Wiki: https://github.com/Natzxdev/CrossUI/wiki
 #
 #  Works on Spigot, Paper, Purpur and Folia (1.21.x up to the newest release).
 #  Run "/crossui reload" after editing this file.
@@ -10,8 +10,11 @@
 debug: false
 
 bedrock:
-  # Automatically turn classic chest GUIs of other plugins into Bedrock forms.
-  convert-chest-guis: true
+  # Automatically turn classic chest GUIs of ANY plugin into Bedrock forms.
+  # Off by default: menus with ranks, gacha, crates or fast changing items can look wrong as a form.
+  # Plugins that depend on CrossUI and use its API always show forms, whatever this is set to.
+  # Turn it on only if you want every chest menu converted, then use title-blacklist for problem menus.
+  convert-chest-guis: false
 
   # Menus whose title matches one of these entries are never converted.
   # Plain entries are a case-insensitive "contains" match.
@@ -52,9 +55,9 @@ bedrock:
   # margin, loaded from this web folder. Bedrock cannot show 3D inventory icons by itself.
   # The folder must be reachable by the players. Set to "" to use the plain textures of the
   # Bedrock client instead.
-  icon-pack-url: "https://raw.githubusercontent.com/natan307/CrossUI/main/icons/"
+  icon-pack-url: "https://raw.githubusercontent.com/Natzxdev/CrossUI/main/icons/"
   # Faster alternative with a CDN (after the icons are on GitHub):
-  # icon-pack-url: "https://cdn.jsdelivr.net/gh/natan307/CrossUI@main/icons/"
+  # icon-pack-url: "https://cdn.jsdelivr.net/gh/Natzxdev/CrossUI@main/icons/"
 
   # Player heads show their own skin. %value% is the skin texture hash of the head (or the
   # owner's UUID). The service must return a picture of the head. Set to "" to turn this off

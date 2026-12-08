@@ -45,7 +45,7 @@ tasks.shadowJar {
 
     // Relocate every bundled library so it can never clash with another plugin or with the
     // PacketEvents plugin if an admin has it installed anyway.
-    val libs = "io.github.natan307.crossui.libs"
+    val libs = "io.github.natzxdev.crossui.libs"
     relocate("com.github.retrooper.packetevents", "$libs.packetevents.api")
     relocate("io.github.retrooper.packetevents", "$libs.packetevents.impl")
     relocate("net.kyori", "$libs.kyori")

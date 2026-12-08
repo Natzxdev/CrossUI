@@ -7,7 +7,7 @@ File: `plugins/CrossUI/config.yml`. Run `/crossui reload` after editing.
 | Key | Default | Description |
 | --- | --- | --- |
 | `debug` | `false` | Prints extra console output about intercepted menus. |
-| `bedrock.convert-chest-guis` | `true` | Converts chest GUIs of other plugins into Bedrock forms. |
+| `bedrock.convert-chest-guis` | `false` | Converts chest GUIs of any plugin into Bedrock forms. Off by default because menus with ranks, gacha or fast changing items can look wrong. Plugins that use the CrossUI API always show forms. |
 | `bedrock.title-blacklist` | `Roulette`, `Spinning`, `Crate Opening` | Menus whose title matches are never converted. Plain entries are a case-insensitive "contains" match. Prefix with `regex:` for a regular expression. |
 | `bedrock.whitelist-mode` | `false` | Converts only menus that match `title-whitelist`. |
 | `bedrock.title-whitelist` | `[]` | Titles to convert when whitelist mode is on. |
@@ -36,7 +36,7 @@ Bedrock forms cannot show 3D inventory icons, so CrossUI ships a picture pack: t
 
 - The player's client downloads the pictures from `bedrock.icon-pack-url`, so they appear a moment after the menu opens and need internet access. The pictures are not inside the jar.
 - Use `bedrock.icon-pack-url: ""` for instant plain textures from the Bedrock client. They are flat and have no margin.
-- Host the folder yourself, or use a CDN such as `https://cdn.jsdelivr.net/gh/natan307/CrossUI@main/icons/`, and set `bedrock.icon-pack-url`.
+- Host the folder yourself, or use a CDN such as `https://cdn.jsdelivr.net/gh/Natzxdev/CrossUI@main/icons/`, and set `bedrock.icon-pack-url`.
 - Player heads show their own skin. `bedrock.head-url-template` builds the address from the skin texture hash (or the owner UUID). This also works for `basehead-` heads of other plugins. Set it to `""` to turn it off.
 - Use `bedrock.icon-overrides` to change single items, for example `diamond_sword: "https://example.com/sword.png"`. A value is a full URL or a Bedrock texture path such as `textures/items/diamond_sword`.
 - Use `bedrock.icon-exclude` to hide the picture of some items, for example `["*_slab", "*_stairs"]`.

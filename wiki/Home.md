@@ -23,4 +23,4 @@ CrossUI is a UI translation middleware and cross-platform API for Minecraft serv
 | Extra plugins needed | None (PacketEvents is bundled). Floodgate or Geyser-Spigot is optional for Bedrock players |
 | License | Plugin: GPL-3.0. API: MIT |
 
-Source code and issues: https://github.com/natan307/CrossUI
+Source code and issues: https://github.com/Natzxdev/CrossUI

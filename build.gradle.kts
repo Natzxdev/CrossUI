@@ -1,6 +1,6 @@
 allprojects {
-    group = "io.github.natan307.crossui"
-    version = "2.0.1"
+    group = "io.github.natzxdev.crossui"
+    version = "2.1.0"
 
     repositories {
         mavenCentral()

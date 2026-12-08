@@ -24,7 +24,7 @@ tasks.withType<Javadoc> {
 publishing {
     publications {
         create<MavenPublication>("maven") {
-            groupId = "io.github.natan307"
+            groupId = "io.github.natzxdev"
             artifactId = "crossui-api"
             version = project.version.toString()
             from(components["java"])
@@ -32,7 +32,7 @@ publishing {
             pom {
                 name.set("CrossUI API")
                 description.set("Public API of CrossUI: one builder for Bedrock Forms, Java Native Dialogs and chest GUIs.")
-                url.set("https://github.com/natan307/CrossUI")
+                url.set("https://github.com/Natzxdev/CrossUI")
                 licenses {
                     license {
                         name.set("MIT License")
@@ -42,13 +42,13 @@ publishing {
                 }
                 developers {
                     developer {
-                        id.set("natan307")
-                        url.set("https://github.com/natan307")
+                        id.set("Natzxdev")
+                        url.set("https://github.com/Natzxdev")
                     }
                 }
                 scm {
-                    url.set("https://github.com/natan307/CrossUI")
-                    connection.set("scm:git:https://github.com/natan307/CrossUI.git")
+                    url.set("https://github.com/Natzxdev/CrossUI")
+                    connection.set("scm:git:https://github.com/Natzxdev/CrossUI.git")
                 }
             }
         }
