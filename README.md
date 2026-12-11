@@ -89,11 +89,15 @@ The same code produces a Java native Dialog, a Bedrock CustomForm, a chat prompt
 
 ## Example
 
-With `bedrock.convert-chest-guis: true`, a classic chest GUI from another plugin is turned into a native Bedrock Form automatically. This is off by default, because menus with ranks, gacha, crates or fast changing items can look wrong as a form. Use `title-blacklist` for problem menus. Decorative slots are removed, every named item becomes a button, and the first lore line is shown as the button subtext.
+One menu, two clients. The same CrossUI code is shown as a native Bedrock form (left) and as a Java native dialog (right). Example: the `/ticket` menu of [CUITicket](https://github.com/Natzxdev/CUITicket).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Natzxdev/CrossUI/refs/heads/main/Chest%20To%20Form%20Example.png" alt="A chest GUI converted into a Bedrock Form by CrossUI" width="800">
+  <img src="https://raw.githubusercontent.com/Natzxdev/CrossUI/main/Bedrock-vs-Java-Example.png" alt="The same menu as a Bedrock form on the left and a Java dialog on the right" width="800">
 </p>
+
+Java dialogs are used when the plugin and the Minecraft version support them (1.21.6+). Older clients get a chest menu.
+
+Optional: with `bedrock.convert-chest-guis: true`, classic chest GUIs of other plugins are also turned into Bedrock forms. This is off by default, because menus with ranks, gacha, crates or fast changing items can look wrong as a form. Use `title-blacklist` for problem menus.
 
 ---
 
