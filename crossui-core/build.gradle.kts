@@ -10,7 +10,7 @@ dependencies {
     implementation("org.bstats:bstats-bukkit:3.2.1")
 
     // PacketEvents is shaded and relocated into CrossUI.jar, so admins do not install it separately.
-    implementation("com.github.retrooper:packetevents-spigot:2.14.0")
+    implementation("com.github.retrooper:packetevents-spigot:2.15.0")
     implementation("net.kyori:adventure-api:4.26.1")
 
     // spigot-api as the base: everything compiled against it also runs on Paper, Purpur and Folia.

@@ -7,7 +7,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/API-MIT-green?style=flat-square" alt="API license: MIT">
   <img src="https://img.shields.io/badge/Core-GPL--3.0-blue?style=flat-square" alt="Core license: GPL-3.0">
-  <img src="https://img.shields.io/badge/Minecraft-1.21.x%20--%2026.3-62B47A?style=flat-square&logo=minecraft&logoColor=white" alt="Minecraft 1.21.x - 26.3">
+  <img src="https://img.shields.io/badge/Minecraft-1.21.x%20--%2026.4-62B47A?style=flat-square&logo=minecraft&logoColor=white" alt="Minecraft 1.21.x - 26.4">
   <img src="https://img.shields.io/badge/Java-21%2B-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21+">
   <img src="https://img.shields.io/badge/Spigot%20%7C%20Paper%20%7C%20Purpur%20%7C%20Folia-supported-blue?style=flat-square" alt="Spigot, Paper, Purpur, Folia">
 </p>
@@ -149,7 +149,7 @@ Everything runs on network threads and per-player scheduling, never on world or 
 | Purpur | Yes |
 | Folia | Yes (`folia-supported: true`) |
 
-- **Minecraft versions:** 1.21.x up to 26.3 (the newest version supported by the bundled PacketEvents).
+- **Minecraft versions:** 1.21.x up to 26.4 (the newest version supported by the bundled PacketEvents).
 - **One jar for all.** CrossUI is compiled against `spigot-api`, so the same file runs on Spigot and Paper without `NoClassDefFoundError`. Text is read through the Adventure API bundled with PacketEvents, so item names and lore (including RGB colors) work on Spigot too.
 - **Java:** 21 or newer.
 

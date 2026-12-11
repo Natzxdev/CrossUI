@@ -1,6 +1,6 @@
 # Installation
 
-**Supported servers:** Spigot, Paper, Purpur, Folia (Minecraft 1.21.x up to 26.3). Java 21 or newer.
+**Supported servers:** Spigot, Paper, Purpur, Folia (Minecraft 1.21.x up to 26.4). Java 21 or newer.
 
 ## Steps
 

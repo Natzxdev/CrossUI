@@ -18,7 +18,7 @@ CrossUI is a UI translation middleware and cross-platform API for Minecraft serv
 | | |
 | --- | --- |
 | Servers | Spigot, Paper, Purpur, Folia |
-| Minecraft | 1.21.x up to 26.3 |
+| Minecraft | 1.21.x up to 26.4 |
 | Java | 21 or newer |
 | Extra plugins needed | None (PacketEvents is bundled). Floodgate or Geyser-Spigot is optional for Bedrock players |
 | License | Plugin: GPL-3.0. API: MIT |
